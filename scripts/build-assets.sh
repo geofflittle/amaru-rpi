@@ -97,5 +97,8 @@ echo "🔨 Building Amaru PI binary..."
 make build > /dev/null 2>&1 #|| echo "Failed to build amaru-pi!" >&2; exit 1;
 cp target/aarch64-unknown-linux-gnu/release/amaru-pi ${BIN_DIR}
 
+echo "🔨 Creating symlinks for service scripts..."
+ln -sf ../scripts/updater.sh "${BIN_DIR}/updater.sh"
+
 chmod +x ${BIN_DIR}/amaru*
-echo "✅ All binaries ready and copied in: $BIN_DIR"
+echo "✅ All binaries and scripts ready and copied in: $BIN_DIR"

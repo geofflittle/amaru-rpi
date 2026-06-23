@@ -15,7 +15,7 @@ fi
 [[ -d "${OVERLAYS_DIR}" ]] || { echo "Error: '${OVERLAYS_DIR}' directory not found."; exit 1; }
 
 echo "🔄 Uploading overlays/ → ${SSH_REMOTE}:/ ..."
-rsync -rptl --progress --partial -e "ssh $SSH_OPTS" -r "${OVERLAYS_DIR}/home" "$SSH_REMOTE:/"
+rsync -rptl --progress --partial -e "ssh $SSH_OPTS" -r "${OVERLAYS_DIR}/home/pi/" "$SSH_REMOTE:./"
 rsync -rptl --progress --partial -e "ssh $SSH_OPTS" --rsync-path="sudo rsync" "${OVERLAYS_DIR}/" "$SSH_REMOTE:/" --exclude="home/"
 echo "✅ Upload complete."
 

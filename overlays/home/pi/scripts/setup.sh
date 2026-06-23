@@ -4,6 +4,8 @@ set -e
 # A set of scripts called once after the overlays have been copied
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+chmod +x ${SCRIPT_DIR}/setup/*.sh
+chmod +x /home/pi/bin/*.sh
 
 ${SCRIPT_DIR}/setup/lean.sh
 ${SCRIPT_DIR}/setup/ssh.sh
